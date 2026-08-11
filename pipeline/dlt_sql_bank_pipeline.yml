@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    pipeline_dlt_sql_bank_pipeline_v3:
+      name: dlt_sql_bank_pipeline_v3
+      libraries:
+        - file:
+            path: /Workspace/Users/nkrbhavith@gmail.com/dlt_sql_bank_pipeline/dlt_sql_bank_pipeline_v2/transformations/landing_layer.sql
+        - file:
+            path: /Workspace/Users/nkrbhavith@gmail.com/dlt_sql_bank_pipeline/dlt_sql_bank_pipeline_v2/transformations/bronze_layer.sql
+        - file:
+            path: /Workspace/Users/nkrbhavith@gmail.com/dlt_sql_bank_pipeline/dlt_sql_bank_pipeline_v2/transformations/silver_layer.sql
+        - file:
+            path: /Workspace/Users/nkrbhavith@gmail.com/dlt_sql_bank_pipeline/dlt_sql_bank_pipeline_v2/transformations/gold_layer.sql
+      schema: test_schema
+      continuous: false
+      photon: true
+      channel: CURRENT
+      catalog: test_pipeline_catalog
+      serverless: true

@@ -1,0 +1,50 @@
+{
+  "name": "dlt_bank_sql_jobs",
+  "email_notifications": {
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "timeout_seconds": 0,
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "dlt_bank_sql_pipeline",
+      "run_if": "ALL_SUCCESS",
+      "pipeline_task": {
+        "pipeline_id": "a2210dba-cf2a-448b-9c71-36bb65915ceb",
+        "full_refresh": true
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "dlt_bank_sql_dashboard",
+      "depends_on": [
+        {
+          "task_key": "dlt_bank_sql_pipeline"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "dashboard_task": {
+        "subscription": {
+          "subscribers": [
+            {
+              "user_name": "nkrbhavith@gmail.com"
+            }
+          ]
+        },
+        "warehouse_id": "fa40b289a30af123",
+        "dashboard_id": "01f1950840861410b53573c05329128a"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "disabled": false
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "performance_target": "PERFORMANCE_OPTIMIZED"
+}
